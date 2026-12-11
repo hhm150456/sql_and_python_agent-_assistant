@@ -196,9 +196,24 @@ Pass a task ID and run number through the Copilot MCP tool or the SDK CLI:
 
 `eval/tasks.yaml` contains easy, medium, hard, and adversarial benchmark
 definitions with expected SQL, verification SQL, answer types, tolerances, and
-step budgets. `config/pricing.json` contains the token rates used for estimates
-(USD per million tokens). Check provider pricing before relying on estimates;
-unknown model prices intentionally remain `null`.
+step budgets. Run the benchmark from the repository root after configuring
+`AGENT_DATABASE_URL` and the model credentials:
+
+```powershell
+.\.venv\Scripts\python.exe -m agent.evaluate --output logs\benchmark-results.json
+```
+
+By default this runs every task against V0–V3 once. Narrow a run with
+`--tier easy`, select tasks with `--task-id easy-01 easy-02`, choose variants
+with `--variants V2 V3`, or repeat each case with `--runs 3`. The runner checks
+ground-truth SQL against the independent verification SQL before evaluation,
+scores answers using each task's tolerance, prints per-run and per-variant
+accuracy, and optionally writes the detailed report to the path passed to
+`--output`. Agent run instrumentation is still appended to `logs/runs.jsonl`.
+
+`config/pricing.json` contains the token rates used for estimates (USD per
+million tokens). Check provider pricing before relying on estimates; unknown
+model prices intentionally remain `null`.
 
 For LangSmith traces, set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY`;
 optionally set `LANGSMITH_PROJECT`. The run UUID is used as the root LangChain
