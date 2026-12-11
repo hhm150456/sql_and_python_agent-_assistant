@@ -1,0 +1,2 @@
+langchain-google-genai==4.6.0
+tenacity==9.1.4

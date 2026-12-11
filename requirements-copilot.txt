@@ -1,0 +1,1 @@
+microsoft-copilot-sdk==2.0.11
